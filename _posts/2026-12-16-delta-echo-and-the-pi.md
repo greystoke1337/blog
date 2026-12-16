@@ -68,6 +68,10 @@ Since there's now a receiver in the house, Echo reads `aircraft.json` straight f
 
 ## Delta: an ECAM desk display
 
+<img src="/blog/assets/images/delta-waveshare-3-49.jpg" alt="The Waveshare ESP32-S3-Touch-LCD-3.49 in its blue case, a wide 640x172 screen above three buttons and a speaker grille" loading="lazy">
+
+*The board Delta runs on, in its case (photo: Waveshare).*
+
 Delta is a [Waveshare ESP32-S3-Touch-LCD-3.49](https://www.waveshare.com/esp32-s3-touch-lcd-3.49.htm), a long, thin 640x172 touchscreen bar. It started out as a three-column dashboard. This week it became a set of ECAM-style pages that rotate every 15 seconds, built over five phases:
 
 - **SRV:** proxy health, requests per minute, cache, errors, response time, memory and CPU. The alternate view draws the last hour of traffic as a bar chart.
