@@ -82,6 +82,34 @@ Delta is a [Waveshare ESP32-S3-Touch-LCD-3.49](https://www.waveshare.com/esp32-s
 
 Swipe to change page, tap for the alternate view, hold to pin. A new aircraft overhead or an emergency squawk jumps to TFC for 20 seconds (unless a page is pinned). The header shows the page title, a caution memo and an NTP clock.
 
+### A tour of the pages
+
+Each image shows a page's main view on top and its alternate view below. These are rendered from Delta's own LVGL code with sample data (not photos of the screen), so the layout and colours match what the board draws.
+
+<img src="/blog/assets/images/delta-srv.png" alt="Delta SRV page: proxy status, uptime, requests per minute, cache hit rate, errors, response time, memory and CPU, and below it a bar chart of requests per minute over the last hour" loading="lazy">
+
+*SRV: proxy health, and the last hour of requests per minute.*
+
+<img src="/blog/assets/images/delta-tfc.png" alt="Delta TFC page: a flight card for QFA436, a Qantas B737-800 from Melbourne to Sydney on approach, and below it a list of the four closest aircraft" loading="lazy">
+
+*TFC: the nearest flight, and the four closest.*
+
+<img src="/blog/assets/images/delta-wx.png" alt="Delta WX page: temperature, feels like, conditions, wind, humidity, UV in amber, sunrise and sunset, and below it visibility, rain, wind direction and update time" loading="lazy">
+
+*WX: local weather (UV goes amber at 8 and up).*
+
+<img src="/blog/assets/images/delta-sys.png" alt="Delta SYS page: CPU and GPU load with bars, RAM, network, temperatures and VRAM, and below it per-thread CPU bars, fan speeds, CPU clock, GPU power, disk and uptime" loading="lazy">
+
+*SYS: PC stats from the companion app. The busy thread turns amber.*
+
+<img src="/blog/assets/images/delta-cab.png" alt="Delta CAB page: a 52 dB readout with a horizontal meter and amber and red bands, and below it ten minutes of 10 second averages" loading="lazy">
+
+*CAB: room sound level, with the caution and warning bands.*
+
+<img src="/blog/assets/images/delta-vis.png" alt="Delta VIS page: a 32-band spectrum with peak caps, and below it a cyan level envelope" loading="lazy">
+
+*VIS: the music visualizer (off by default for now).*
+
 ### PC stats over USB
 
 The SYS page gets its data from a small Python companion app, Delta PC Stats. It reads CPU and GPU load, temperatures, RAM, VRAM, network and fan speeds (through psutil, NVML and LibreHardwareMonitor). Then it sends a line of JSON over USB serial. On Delta, a reader task on core 0 picks the lines up, so nothing gets lost while the main loop waits on HTTPS. If the PC sends nothing for 5 seconds, SYS shows NO DATA and drops out of the rotation.
