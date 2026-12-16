@@ -9,7 +9,7 @@ hero_alt: The Raspberry Pi ADS-B receiver's 3.5-inch status screen in an Airbus 
 
 The [Overhead Tracker](/blog/2026/03/10/overhead-tracker.html) has been running quietly for most of the year. This week I finally sat down and worked through the backlog: a rebuilt desk display (Delta), a bunch of reliability fixes for Echo, and a new status screen for the Raspberry Pi, which is now a proper ADS-B receiver.
 
-A theme ran through all three. Every screen now follows the Airbus ECAM convention: white labels, green values, cyan units, amber cautions, red warnings. It reads well from across the room and it makes problems obvious at a glance.
+Delta and the Pi now share a look borrowed from the Airbus ECAM: white labels, green values, cyan units, amber cautions, red warnings. It reads well from across the room and it makes problems obvious at a glance.
 
 ## The Pi: a home ADS-B receiver
 
@@ -62,9 +62,13 @@ Since there's now a receiver in the house, Echo reads `aircraft.json` straight f
 - **Weather page:** bigger, higher-contrast layout with a size-7 clock and four tiles (humidity, wind, UV, tide) that read across a room.
 - **OTA:** updates are now password-protected, and the upload pauses the network task so a slow transfer can't trip the watchdog.
 
+<img src="/blog/assets/images/echo-wx-page.png" alt="Echo's new weather page: a large 06:47 clock, 26.5°C, feels like 28.0°C, clear sky, and tiles for humidity, wind, UV and tide" loading="lazy">
+
+*The new weather page, rendered in the TFT preview tool from the repo.*
+
 ## Delta: an ECAM desk display
 
-Delta is a Waveshare ESP32-S3-Touch-LCD-3.49, a long, thin 640x172 touchscreen bar. It started out as a three-column dashboard. This week it became a set of ECAM-style pages that rotate every 15 seconds, built over five phases:
+Delta is a [Waveshare ESP32-S3-Touch-LCD-3.49](https://www.waveshare.com/esp32-s3-touch-lcd-3.49.htm), a long, thin 640x172 touchscreen bar. It started out as a three-column dashboard. This week it became a set of ECAM-style pages that rotate every 15 seconds, built over five phases:
 
 - **SRV:** proxy health, requests per minute, cache, errors, response time, memory and CPU. The alternate view draws the last hour of traffic as a bar chart.
 - **TFC:** an Echo-style flight card for the nearest aircraft (callsign, airline, type, registration, route, phase, altitude, speed, distance). The alternate view lists the four closest.
